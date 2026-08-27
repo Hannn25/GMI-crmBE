@@ -28,10 +28,15 @@ public class ProjectService {
             project = new Project();
         }
 
+
         // Mapping Data Utama & Standarisasi Phase/Progress
-        project.setProjectName(dto.projectName() != null ? dto.projectName() : (dto.divisi() + " - " + dto.namaPerusahaan()));
-        project.setClientName(dto.namaPerusahaan());
-        project.setSalesName(dto.salesEngineer());
+        String finalClientName = dto.namaPerusahaan() != null ? dto.namaPerusahaan() : dto.clientName();
+        project.setClientName(finalClientName);
+        project.setProjectName(dto.divisi() + " - " + dto.subDivisi() + " - " + finalClientName);
+
+        String finalSalesName = dto.salesEngineer() != null ? dto.salesEngineer() : dto.salesName();
+        project.setSalesName(finalSalesName);
+
         project.setDivisi(dto.divisi());
         project.setSubDivisi(dto.subDivisi());
         project.setPic(dto.pic());
@@ -41,6 +46,7 @@ public class ProjectService {
         project.setProgress(dto.progress() != null ? dto.progress() : 10);
         project.setStatusLabel(dto.statusLabel());
         project.setClosureStatus(dto.closureStatus());
+        project.setStatusInquiry(dto.statusInquiry());
 
         // Mapping Field Step Form
         project.setTanggalInquiry(dto.tanggalInquiry() != null ? dto.tanggalInquiry() : LocalDate.now());

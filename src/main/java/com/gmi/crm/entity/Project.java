@@ -32,6 +32,7 @@ public class Project {
     private String statusLabel;
     private Integer progress;     // Menerima progress baku dari frontend
     private String closureStatus;
+    private String statusInquiry;
 
     // Tanggal & Sales Activity Fields
     private LocalDate tanggalInquiry;
